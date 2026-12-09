@@ -15,6 +15,17 @@ Onboarding Case Reviewer is a technical assignment that demonstrates a superviso
 
 Vitest covers agent behavior, supervisor sequencing, and API behavior. The workflow uses synthetic evidence and makes no LLM calls.
 
+## AI assistance and design decisions
+
+I used OpenAI Codex as a pair programmer to plan milestones, draft the implementation and tests, and verify the backend and client against the synthetic cases.
+
+I chose the following architectural and implementation requirements for the assignment:
+
+- Keep the React and Vite client in `client/` and the Express API, agents, and database code in `backend/`.
+- Use four specialized deterministic agents with a custom TypeScript supervisor that runs them sequentially and validates each output with Zod.
+- Apply MySQL migrations with a direct Node command and persist agent inputs, outputs, statuses, attempt numbers, and errors for auditability.
+- Give the Recommendation Agent responsibility for proposing an outcome. Give the supervisor and autonomy policy responsibility for finalization, and route invalid or failed workflows to `AWAITING_REVIEW` without a final decision.
+
 ## Agents
 
 The supervisor invokes the agents in this order.
