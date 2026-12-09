@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS human_decisions (
+  run_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  reviewer_id VARCHAR(100) NOT NULL,
+  decision ENUM('APPROVE', 'REJECT') NOT NULL,
+  rationale VARCHAR(1000) NOT NULL,
+  created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  FOREIGN KEY (run_id) REFERENCES review_runs (id)
+);
